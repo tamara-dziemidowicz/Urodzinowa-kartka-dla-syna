@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>01.01.2027 · Wszystkiego najlepszego, Synu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Warm Analog Loft: roasted espresso, dark mahogany, candlelight amber, Pinot Noir & parchment */
+      --wood-deep: #110b08;
+      --wood-mid: #1d120d;
+      --wood-warm: #2a1811;
+      --wine: #8b2635;
+      --wine-glow: rgba(158, 42, 60, 0.35);
+      --amber: #f2b866;
+      --amber-bright: #ffe2ad;
+      --copper: #c97d4b;
+      --parchment: #f6ede0;
+      --muted: #c2b0a0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(242, 184, 102, 0.14) 0%, transparent 52%),
+        radial-gradient(circle at 82% 82%, rgba(139, 38, 53, 0.22) 0%, transparent 48%),
+        linear-gradient(160deg, #0c0705 0%, #190f0b 54%, #100907 100%);
+      color: var(--parchment);
+      font-family: 'Lora', serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Fullscreen viewport container */
+    .viewport-shell {
+      width: 100%;
+      height: 100dvh;
+      padding: clamp(8px, 1.8vmin, 18px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Main Vintage-Modern Wooden Soundboard Card */
+    .card-frame {
+      position: relative;
+      width: 100%;
+      max-width: 940px;
+      height: 100%;
+      border-radius: clamp(18px, 2.4vmin, 26px);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(242, 184, 102, 0.09) 0%, transparent 62%),
+        linear-gradient(175deg, var(--wood-mid) 0%, var(--wood-deep) 58%, #160c09 100%);
+      border: 1.5px solid rgba(242, 184, 102, 0.36);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.78),
+        0 0 42px rgba(242, 184, 102, 0.1),
+        inset 0 0 0 6px rgba(14, 8, 6, 0.65),
+        inset 0 0 0 7px rgba(201, 125, 75, 0.22);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Background Candlelight Embers Canvas */
+    #ambientCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Inner Layout Stack — 100% height, zero scrollbars */
+    .card-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      padding: clamp(10px, 2vmin, 20px) clamp(14px, 2.8vw, 30px) clamp(8px, 1.6vmin, 15px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(6px, 1vh, 11px);
+    }
+
+    /* 1. Top Bar (Subtle AI/Vintage Date Badge + Controls) */
+    .top-bar {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .date-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.62rem, 1.15vw, 0.76rem);
+      letter-spacing: 0.12em;
+      color: var(--amber-bright);
+      background: rgba(242, 184, 102, 0.1);
+      border: 1px solid rgba(242, 184, 102, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e05263;
+      box-shadow: 0 0 10px #e05263;
+      animation: emberPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes emberPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.88); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ctrl-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.62rem, 1.1vw, 0.72rem);
+      letter-spacing: 0.05em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid rgba(242, 184, 102, 0.42);
+      background: rgba(28, 17, 12, 0.78);
+      color: var(--parchment);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--amber-bright);
+      transform: translateY(-1px);
+    }
+
+    .ctrl-btn.strum-btn {
+      background: linear-gradient(135deg, rgba(139, 38, 53, 0.85), rgba(180, 68, 62, 0.72));
+      border-color: rgba(255, 226, 173, 0.62);
+      color: var(--amber-bright);
+      box-shadow: 0 0 16px rgba(139, 38, 53, 0.45);
+      animation: strumGlow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes strumGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(242, 184, 102, 0.22); }
+      50% { box-shadow: 0 0 22px rgba(242, 184, 102, 0.52); }
+    }
+
+    .ctrl-btn.strum-btn:hover {
+      background: linear-gradient(135deg, var(--amber), var(--copper));
+      color: #160c08;
+      font-weight: 500;
+    }
+
+    /* 2. Editorial Header */
+    .hero-header {
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 3.2vw, 2.15rem);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--parchment);
+      letter-spacing: 0.01em;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 500;
+      background: linear-gradient(180deg, #fff1d0 0%, #f2b866 60%, #c97d4b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: clamp(0.84rem, 1.55vw, 1.04rem);
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 3. Interactive Acoustic Guitar Stage (Flexible height) */
+    .guitar-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 180px;
+      width: 100%;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 50%, #090504 0%, #090504 22%, rgba(201, 125, 75, 0.28) 23%, rgba(201, 125, 75, 0.06) 25%, transparent 28%),
+        radial-gradient(circle at 50% 50%, transparent 29%, rgba(242, 184, 102, 0.18) 30%, transparent 32%),
+        linear-gradient(180deg, rgba(36, 21, 14, 0.85) 0%, rgba(22, 13, 9, 0.92) 50%, rgba(36, 21, 14, 0.85) 100%);
+      border: 1px solid rgba(201, 125, 75, 0.34);
+      box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .guitar-stage:active {
+      cursor: grabbing;
+    }
+
+    /* Subtle acoustic rosette & bridge accents */
+    .soundhole-glow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: clamp(110px, 24vmin, 195px);
+      height: clamp(110px, 24vmin, 195px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1.5px solid rgba(242, 184, 102, 0.25);
+      box-shadow:
+        inset 0 0 30px rgba(0, 0, 0, 0.9),
+        0 0 0 6px rgba(139, 38, 53, 0.14),
+        0 0 0 8px rgba(242, 184, 102, 0.18);
+      background: radial-gradient(circle, #060302 58%, #140b07 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Vibrating Strings Canvas */
+    #stringsCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Inviting Prompt Pill at Top of Guitar Stage */
+    .strum-prompt {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.58rem, 1.05vw, 0.7rem);
+      letter-spacing: 0.05em;
+      color: var(--amber-bright);
+      background: rgba(18, 10, 7, 0.86);
+      border: 1px solid rgba(242, 184, 102, 0.5);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 0 16px rgba(242, 184, 102, 0.22);
+      transition: all 0.35s ease;
+    }
+
+    .strum-prompt.all-played {
+      background: linear-gradient(135deg, rgba(139, 38, 53, 0.88), rgba(180, 72, 60, 0.8));
+      border-color: var(--amber-bright);
+      box-shadow: 0 0 22px rgba(242, 184, 102, 0.42);
+    }
+
+    /* 6 Interactive Fret Buttons Positioned Right on the 6 Strings */
+    .strings-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .fret-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: clamp(3px, 0.65vh, 6px) clamp(10px, 1.5vw, 14px);
+      border-radius: 999px;
+      background: rgba(20, 12, 9, 0.88);
+      border: 1px solid rgba(242, 184, 102, 0.55);
+      color: var(--parchment);
+      font-family: 'Lora', serif;
+      font-size: clamp(0.72rem, 1.35vw, 0.9rem);
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), 0 0 10px rgba(242, 184, 102, 0.16);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .fret-btn:hover {
+      transform: translate(-50%, -50%) scale(1.07);
+      border-color: var(--amber-bright);
+      background: rgba(42, 24, 17, 0.96);
+    }
+
+    .fret-btn .note-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68em;
+      color: var(--amber);
+      opacity: 0.9;
+    }
+
+    /* Gentle beckoning dot on unplayed strings */
+    .fret-btn:not(.played)::after {
+      content: '●';
+      font-size: 0.55em;
+      color: var(--amber);
+      animation: dotBlink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes dotBlink {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 1; }
+    }
+
+    .fret-btn.played {
+      border-color: rgba(242, 184, 102, 0.78);
+      background: rgba(48, 25, 18, 0.92);
+    }
+
+    .fret-btn.active {
+      background: linear-gradient(135deg, var(--amber-bright), var(--amber));
+      color: #160c08;
+      border-color: #fff6e5;
+      font-weight: 500;
+      box-shadow: 0 0 22px rgba(242, 184, 102, 0.65);
+    }
+
+    .fret-btn.active .note-tag {
+      color: #5c1c24;
+      font-weight: 600;
+    }
+
+    /* 4. Warm Literary Wish Panel */
+    .wish-panel {
+      flex-shrink: 0;
+      background: linear-gradient(180deg, rgba(28, 17, 13, 0.86) 0%, rgba(18, 11, 8, 0.94) 100%);
+      border: 1px solid rgba(242, 184, 102, 0.34);
+      border-radius: 16px;
+      padding: clamp(10px, 1.5vh, 15px) clamp(14px, 2.4vw, 26px);
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      transition: opacity 0.2s ease, border-color 0.35s ease;
+    }
+
+    .wish-panel.fading {
+      opacity: 0.3;
+    }
+
+    .wish-panel.finale {
+      border-color: rgba(255, 226, 173, 0.72);
+      background: linear-gradient(180deg, rgba(54, 20, 26, 0.78) 0%, rgba(22, 12, 10, 0.94) 100%);
+    }
+
+    .wish-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.6rem, 1.05vw, 0.7rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+
+    .wish-text {
+      font-family: 'Lora', serif;
+      font-size: clamp(0.88rem, 1.65vw, 1.12rem);
+      line-height: 1.46;
+      color: var(--parchment);
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    /* 5. Footer & Mom's Signature */
+    .card-footer {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 2px;
+      border-top: 1px solid rgba(242, 184, 102, 0.16);
+    }
+
+    .footer-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.56rem, 1vw, 0.66rem);
+      color: var(--muted);
+      opacity: 0.78;
+    }
+
+    .signature {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(0.88rem, 1.5vw, 1.04rem);
+      color: var(--amber-bright);
+    }
+
+    @media (max-width: 600px) {
+      .card-footer {
+        justify-content: center;
+      }
+      .footer-note {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-shell">
+    <main id="cardFrame" class="card-frame">
+      <!-- Background Warm Embers Canvas -->
+      <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+      <div class="card-content">
+        <!-- 1. Top Controls -->
+        <header class="top-bar">
+          <div class="date-badge">
+            <span class="pulse-dot"></span>
+            <span>01.01.2027 · 29. URODZINY</span>
+          </div>
+          <div class="controls-group">
+            <button type="button" id="strumBtn" class="ctrl-btn strum-btn">🎸 Zagraj akord</button>
+            <button type="button" id="soundBtn" class="ctrl-btn" aria-label="Dźwięk gitary">♪ <span id="soundLabel">ON</span></button>
+          </div>
+        </header>
+
+        <!-- 2. Title -->
+        <section class="hero-header">
+          <h1 class="hero-title">Pierwszy Dzień Roku. <em>Twój Dzień.</em></h1>
+          <p class="hero-subtitle">Wszystkiego najlepszego, Synu — na urodziny i na nowy rozdział 2027</p>
+        </section>
+
+        <!-- 3. Interactive 6-String Acoustic Guitar Stage -->
+        <section id="guitarStage" class="guitar-stage" aria-label="Interaktywna gitara z sześcioma strunami życzeń">
+          <div class="soundhole-glow" aria-hidden="true"></div>
+          <div id="strumPrompt" class="strum-prompt">👆 Kliknij etykietę lub przeciągnij palcem po strunach (0/6)</div>
+          <canvas id="stringsCanvas" aria-hidden="true"></canvas>
+          <div id="stringsOverlay" class="strings-overlay"></div>
+        </section>
+
+        <!-- 4. Literary Wish Panel -->
+        <section id="wishPanel" class="wish-panel">
+          <div id="wishKicker" class="wish-kicker">✦ 01.01.2027 · Wstęp ✦</div>
+          <p id="wishText" class="wish-text">
+            Urodzić się 1 stycznia to piękny symbol — jakby cały świat co roku zaczynał nowy rozdział właśnie od Ciebie. Szarpnij każdą z 6 strun powyżej, aby usłyszeć swoją urodzinową melodię.
+          </p>
+        </section>
+
+        <!-- 5. Footer -->
+        <footer class="card-footer">
+          <span class="footer-note">akord: Dadd9 · 01.01.1998 – 01.01.2027</span>
+          <span class="signature">Z miłością i dumą — Mama</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SIX STRINGS DATA — TUNED TO WARM ROMANTIC OPEN Dadd9 CHORD
+    ========================================================================= */
+    const STRINGS_DATA = [
+      {
+        note: 'D3',
+        freq: 146.83,
+        icon: '🍷',
+        label: 'Rocznik 01.01',
+        xPos: 24,
+        kicker: '✦ Struna I · Wybitny rocznik ✦',
+        wish: 'Jesteś jak najlepsze wino — w wieku 29 lat masz coraz więcej głębi, charakteru i własnego stylu. Niech 2027 będzie dla Ciebie naprawdę wybitnym rocznikiem.'
+      },
+      {
+        note: 'A3',
+        freq: 220.00,
+        icon: '🎸',
+        label: 'Twój rytm',
+        xPos: 74,
+        kicker: '✦ Struna II · Muzyka i gitara ✦',
+        wish: 'Niech w Twoim życiu zawsze brzmi dobra melodia. Nawet kiedy świat wokół przyspiesza, nigdy nie gub własnego rytmu i zawsze graj po swojemu.'
+      },
+      {
+        note: 'D4',
+        freq: 293.66,
+        icon: '📖',
+        label: 'Między wierszami',
+        xPos: 28,
+        kicker: '✦ Struna III · Historie i uważność ✦',
+        wish: 'Potrafisz czytać świat głębiej niż inni i dostrzegać to, co ukryte między wierszami. Życzę Ci, żeby nowy rok napisał dla Ciebie rozdział, od którego nie będziesz chciał się oderwać.'
+      },
+      {
+        note: 'F#4',
+        freq: 369.99,
+        icon: '🌿',
+        label: 'Smak życia',
+        xPos: 72,
+        kicker: '✦ Struna IV · Sztuka smakowania chwil ✦',
+        wish: 'Masz w sobie rzadki dar celebrowania codzienności — od dobrze ugotowanej kolacji po podróże, szczere rozmowy i drobne zachwyty. Niech 2027 przyniesie Ci jak najwięcej momentów, przy których pomyślisz: dokładnie tak smakuje dobre życie.'
+      },
+      {
+        note: 'A4',
+        freq: 440.00,
+        icon: '🕯️',
+        label: 'Dwa kieliszki',
+        xPos: 26,
+        kicker: '✦ Struna V · Bliskość i spotkanie ✦',
+        wish: 'Niech ten rok przyniesie Ci spotkanie, przy którym rozmowa sama płynie do rana, a w kuchni jeszcze milej gotuje się dla dwojga. Życzę Ci kogoś, kto pokocha Twoją wrażliwość i będzie chciał dzielić z Tobą ciszę, śmiech i ten drugi kieliszek wina.'
+      },
+      {
+        note: 'E5',
+        freq: 659.25,
+        icon: '✨',
+        label: 'Twój 29. rok',
+        xPos: 74,
+        kicker: '✦ Struna VI · Nowy horyzont ✦',
+        wish: 'Dwadzieścia dziewięć lat to piękny moment — już dobrze wiesz, kim jesteś, a wciąż masz przed sobą tyle wolności. Niech ten rok da Ci odwagę, lekkość i dokładnie to, za czym po cichu tęsknisz.'
+      }
+    ];
+
+    const FINALE_WISH = {
+      kicker: '🍷 Wszystkie 6 strun zabrzmiało · Sto lat, Synu!',
+      wish: 'Za Twoje 29 lat, za muzykę, dobre historie, zapach domowej kuchni, wybitne wino i piękne spotkania, które dopiero przed Tobą. Bądź szczęśliwy, wolny i zawsze blisko siebie!'
+    };
+
+    /* =========================================================================
+       2. DOM REFERENCES & STATE
+    ========================================================================= */
+    const cardFrame = document.getElementById('cardFrame');
+    const ambientCanvas = document.getElementById('ambientCanvas');
+    const aCtx = ambientCanvas.getContext('2d');
+
+    const guitarStage = document.getElementById('guitarStage');
+    const stringsCanvas = document.getElementById('stringsCanvas');
+    const sCtx = stringsCanvas.getContext('2d');
+    const stringsOverlay = document.getElementById('stringsOverlay');
+
+    const strumPrompt = document.getElementById('strumPrompt');
+    const wishPanel = document.getElementById('wishPanel');
+    const wishKicker = document.getElementById('wishKicker');
+    const wishText = document.getElementById('wishText');
+    const strumBtn = document.getElementById('strumBtn');
+    const soundBtn = document.getElementById('soundBtn');
+    const soundLabel = document.getElementById('soundLabel');
+
+    let soundOn = true;
+    let audioCtx = null;
+    const playedStrings = new Set();
+    let activeStringIdx = -1;
+    let isDragging = false;
+    let lastPointerY = null;
+
+    // Physical state for each of the 6 vibrating strings
+    const stringPhysics = STRINGS_DATA.map((item, idx) => ({
+      y: 0,
+      amp: 0,
+      phase: 0,
+      glow: 0,
+      thickness: 2.8 - idx * 0.32, // Thicker bass D3 -> thinner treble E5
+      freqVis: 0.48 + idx * 0.09
+    }));
+
+    // Floating warm candlelight embers
+    let embers = [];
+    let pluckSparks = [];
+    let aw = 0, ah = 0, sw = 0, sh = 0;
+
+    /* =========================================================================
+       3. WEB AUDIO API — WARM ACOUSTIC GUITAR PLUCK SYNTHESIS
+    ========================================================================= */
+    function playGuitarNote(freq, velocity = 0.85) {
+      if (!soundOn) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const duration = 2.6;
+
+        // Warm acoustic blend: triangle fundamental + mellow sawtooth body + octave harmonic
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const osc3 = audioCtx.createOscillator();
+
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'sawtooth';
+        osc2.frequency.setValueAtTime(freq, now);
+        osc2.detune.setValueAtTime(3.5, now);
+
+        osc3.type = 'sine';
+        osc3.frequency.setValueAtTime(freq * 2, now);
+
+        // Low-pass filter sweep simulates string brightness decaying into warm wood resonance
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(Math.min(4200, freq * 7.5), now);
+        filter.frequency.exponentialRampToValueAtTime(Math.max(320, freq * 1.4), now + 1.4);
+        filter.Q.setValueAtTime(1.2, now);
+
+        const g1 = audioCtx.createGain();
+        const g2 = audioCtx.createGain();
+        const g3 = audioCtx.createGain();
+        const master = audioCtx.createGain();
+
+        g1.gain.setValueAtTime(0.65, now);
+        g2.gain.setValueAtTime(0.22, now);
+        g3.gain.setValueAtTime(0.16, now);
+
+        const peak = 0.14 * velocity;
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.linearRampToValueAtTime(peak, now + 0.012);
+        master.gain.exponentialRampToValueAtTime(peak * 0.42, now + 0.32);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc1.connect(g1);
+        osc2.connect(g2);
+        osc3.connect(g3);
+        g1.connect(filter);
+        g2.connect(filter);
+        g3.connect(filter);
+        filter.connect(master);
+        master.connect(audioCtx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc3.start(now);
+        osc1.stop(now + duration);
+        osc2.stop(now + duration);
+        osc3.stop(now + duration);
+      } catch (err) {
+        // Gracefully ignore audio restrictions
+      }
+    }
+
+    /* =========================================================================
+       4. BUILD THE 6 INTERACTIVE FRET BUTTONS ON THE STRINGS
+    ========================================================================= */
+    const fretButtons = [];
+
+    function buildFretButtons() {
+      stringsOverlay.innerHTML = '';
+      fretButtons.length = 0;
+
+      STRINGS_DATA.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'fret-btn';
+        btn.dataset.idx = String(idx);
+        btn.innerHTML = `<span>${item.icon}</span><span>${item.label}</span><span class="note-tag">${item.note}</span>`;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          pluckString(idx, true);
+        });
+        stringsOverlay.appendChild(btn);
+        fretButtons.push(btn);
+      });
+    }
+
+    function layoutStrings() {
+      const topPad = Math.max(36, sh * 0.18);
+      const bottomPad = Math.max(18, sh * 0.10);
+      const usableH = Math.max(80, sh - topPad - bottomPad);
+      const step = usableH / (STRINGS_DATA.length - 1);
+
+      stringPhysics.forEach((sp, idx) => {
+        sp.y = topPad + idx * step;
+        const btn = fretButtons[idx];
+        if (btn) {
+          btn.style.left = `${STRINGS_DATA[idx].xPos}%`;
+          btn.style.top = `${sp.y}px`;
+        }
+      });
+    }
+
+    /* =========================================================================
+       5. WISH DISPLAY, PLUCKING & FULL CHORD STRUM
+    ========================================================================= */
+    function updatePromptText() {
+      const count = playedStrings.size;
+      if (count >= STRINGS_DATA.length) {
+        strumPrompt.textContent = '✨ Wszystkie 6 strun zabrzmiało! Kliknij „Zagraj akord”';
+        strumPrompt.classList.add('all-played');
+      } else {
+        strumPrompt.textContent = `👆 Kliknij etykietę lub przeciągnij palcem po strunach (${count}/6)`;
+        strumPrompt.classList.remove('all-played');
+      }
+    }
+
+    function showWish(kicker, text, isFinale = false) {
+      wishPanel.classList.add('fading');
+      setTimeout(() => {
+        wishKicker.textContent = kicker;
+        wishText.textContent = text;
+        wishPanel.classList.toggle('finale', isFinale);
+        wishPanel.classList.remove('fading');
+      }, 150);
+    }
+
+    function spawnPluckSparks(x, y, count = 12) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.random() - 0.5) * Math.PI * 2;
+        const speed = Math.random() * 2.2 + 0.6;
+        pluckSparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.4,
+          r: Math.random() * 2 + 0.8,
+          life: 1,
+          decay: 0.025 + Math.random() * 0.02
+        });
+      }
+    }
+
+    function pluckString(idx, showText = true, pointerX = null) {
+      const data = STRINGS_DATA[idx];
+      const sp = stringPhysics[idx];
+      if (!data || !sp) return;
+
+      sp.amp = 13;
+      sp.glow = 1;
+      sp.phase = 0;
+      playedStrings.add(idx);
+      activeStringIdx = idx;
+
+      fretButtons.forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+        btn.classList.toggle('played', playedStrings.has(i));
+      });
+
+      playGuitarNote(data.freq, 0.9);
+      const sparkX = pointerX !== null ? pointerX : (sw * data.xPos) / 100;
+      spawnPluckSparks(sparkX, sp.y, 14);
+      updatePromptText();
+
+      if (showText) {
+        showWish(data.kicker, data.wish, false);
+      }
+    }
+
+    function strumChord() {
+      STRINGS_DATA.forEach((_, idx) => {
+        setTimeout(() => {
+          pluckString(idx, false, sw * 0.5);
+        }, idx * 115);
+      });
+
+      setTimeout(() => {
+        fretButtons.forEach((btn) => {
+          btn.classList.remove('active');
+          btn.classList.add('played');
+        });
+        showWish(FINALE_WISH.kicker, FINALE_WISH.wish, true);
+        spawnPluckSparks(sw * 0.5, sh * 0.5, 28);
+      }, STRINGS_DATA.length * 115 + 140);
+    }
+
+    /* =========================================================================
+       6. CANVAS SIZING & ANIMATION LOOP (VIBRATING STRINGS + WARM EMBERS)
+    ========================================================================= */
+    function resizeAll() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Ambient canvas
+      const aRect = cardFrame.getBoundingClientRect();
+      aw = Math.max(1, aRect.width);
+      ah = Math.max(1, aRect.height);
+      ambientCanvas.width = Math.floor(aw * dpr);
+      ambientCanvas.height = Math.floor(ah * dpr);
+      aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Guitar strings canvas
+      const sRect = guitarStage.getBoundingClientRect();
+      sw = Math.max(1, sRect.width);
+      sh = Math.max(1, sRect.height);
+      stringsCanvas.width = Math.floor(sw * dpr);
+      stringsCanvas.height = Math.floor(sh * dpr);
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      layoutStrings();
+      seedEmbers();
+    }
+
+    function seedEmbers() {
+      embers = [];
+      const count = Math.min(42, Math.max(20, Math.floor((aw * ah) / 16000)));
+      for (let i = 0; i < count; i++) {
+        embers.push({
+          x: Math.random() * aw,
+          y: Math.random() * ah,
+          r: Math.random() * 2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -(Math.random() * 0.38 + 0.12),
+          phase: Math.random() * Math.PI * 2,
+          warm: Math.random() > 0.25
+        });
+      }
+    }
+
+    function animate() {
+      // 1. Draw warm floating candlelight embers
+      aCtx.clearRect(0, 0, aw, ah);
+      for (const e of embers) {
+        e.phase += 0.025;
+        e.x += e.vx + Math.sin(e.phase) * 0.18;
+        e.y += e.vy;
+        if (e.y < -8) {
+          e.y = ah + 8;
+          e.x = Math.random() * aw;
+        }
+        const alpha = 0.16 + 0.36 * (0.5 + 0.5 * Math.sin(e.phase));
+        aCtx.beginPath();
+        aCtx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+        aCtx.fillStyle = e.warm
+          ? `rgba(242, 184, 102, ${alpha})`
+          : `rgba(224, 92, 106, ${alpha * 0.7})`;
+        aCtx.fill();
+      }
+
+      // 2. Draw subtle wooden frets & 6 bronze vibrating guitar strings
+      sCtx.clearRect(0, 0, sw, sh);
+
+      // Subtle vertical fret bars
+      const fretPercents = [0.12, 0.27, 0.42, 0.58, 0.73, 0.88];
+      sCtx.strokeStyle = 'rgba(242, 184, 102, 0.08)';
+      sCtx.lineWidth = 1;
+      for (const fp of fretPercents) {
+        const fx = sw * fp;
+        sCtx.beginPath();
+        sCtx.moveTo(fx, 14);
+        sCtx.lineTo(fx, sh - 14);
+        sCtx.stroke();
+      }
+
+      // Render each of the 6 strings
+      stringPhysics.forEach((sp) => {
+        if (sp.amp > 0.05) {
+          sp.phase += sp.freqVis;
+          sp.amp *= 0.94;
+          sp.glow *= 0.955;
+        } else {
+          sp.amp = 0;
+          sp.glow *= 0.92;
+        }
+
+        const displacement = Math.sin(sp.phase) * sp.amp;
+
+        // Warm golden aura around vibrating string
+        if (sp.glow > 0.04) {
+          sCtx.save();
+          sCtx.beginPath();
+          sCtx.moveTo(0, sp.y);
+          sCtx.quadraticCurveTo(sw * 0.5, sp.y + displacement * 1.45, sw, sp.y);
+          sCtx.strokeStyle = `rgba(255, 226, 173, ${sp.glow * 0.55})`;
+          sCtx.lineWidth = sp.thickness + 6 * sp.glow;
+          sCtx.stroke();
+          sCtx.restore();
+        }
+
+        // Core acoustic bronze/copper string gradient
+        const grad = sCtx.createLinearGradient(0, sp.y, sw, sp.y);
+        if (sp.glow > 0.15) {
+          grad.addColorStop(0, '#c97d4b');
+          grad.addColorStop(0.5, '#fff5dc');
+          grad.addColorStop(1, '#c97d4b');
+        } else {
+          grad.addColorStop(0, 'rgba(180, 118, 76, 0.55)');
+          grad.addColorStop(0.5, 'rgba(242, 198, 134, 0.88)');
+          grad.addColorStop(1, 'rgba(180, 118, 76, 0.55)');
+        }
+
+        sCtx.beginPath();
+        sCtx.moveTo(0, sp.y);
+        sCtx.quadraticCurveTo(sw * 0.5, sp.y + displacement * 1.45, sw, sp.y);
+        sCtx.strokeStyle = grad;
+        sCtx.lineWidth = sp.thickness;
+        sCtx.stroke();
+      });
+
+      // Pluck golden sparks
+      for (let i = pluckSparks.length - 1; i >= 0; i--) {
+        const p = pluckSparks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.96;
+        p.vy *= 0.96;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          pluckSparks.splice(i, 1);
+          continue;
+        }
+        sCtx.beginPath();
+        sCtx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+        sCtx.fillStyle = `rgba(255, 226, 173, ${p.life})`;
+        sCtx.fill();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    /* =========================================================================
+       7. DRAG / STRUM INTERACTION ON THE GUITAR STAGE
+    ========================================================================= */
+    function checkStringCrossing(prevY, currY, currX) {
+      if (prevY === null) return;
+      stringPhysics.forEach((sp, idx) => {
+        const crossedDown = prevY < sp.y && currY >= sp.y;
+        const crossedUp = prevY > sp.y && currY <= sp.y;
+        if (crossedDown || crossedUp) {
+          pluckString(idx, true, currX);
+        }
+      });
+    }
+
+    guitarStage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.fret-btn')) return;
+      isDragging = true;
+      const rect = guitarStage.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      lastPointerY = y;
+
+      // Pluck nearest string if clicked close to one
+      let closestIdx = -1;
+      let minDist = 24;
+      stringPhysics.forEach((sp, idx) => {
+        const d = Math.abs(sp.y - y);
+        if (d < minDist) {
+          minDist = d;
+          closestIdx = idx;
+        }
+      });
+      if (closestIdx !== -1) {
+        pluckString(closestIdx, true, x);
+      }
+    });
+
+    guitarStage.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const rect = guitarStage.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      checkStringCrossing(lastPointerY, y, x);
+      lastPointerY = y;
+    });
+
+    window.addEventListener('pointerup', () => {
+      isDragging = false;
+      lastPointerY = null;
+    });
+
+    strumBtn.addEventListener('click', strumChord);
+
+    soundBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      soundLabel.textContent = soundOn ? 'ON' : 'OFF';
+      if (soundOn) {
+        playGuitarNote(293.66, 0.6);
+      }
+    });
+
+    window.addEventListener('resize', resizeAll);
+
+    window.onload = function () {
+      buildFretButtons();
+      resizeAll();
+      animate();
+    };
+  </script>
+</body>
+</html>
